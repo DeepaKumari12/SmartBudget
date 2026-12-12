@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartBudget | Spending Simulator</title>
+
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <div class="mobile-header">
+            <a class="mobile-brand" href="../index.html" aria-label="SmartBudget Dashboard">
+                <div class="brand-icon" aria-hidden="true">S</div>
+                <span>SmartBudget</span>
+            </a>
+            <button
+                type="button"
+                class="mobile-menu-toggle"
+                aria-label="Open navigation menu"
+                aria-controls="mobile-navigation"
+                aria-expanded="false"
+            >
+                <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
+        </div>
+
+        <aside class="sidebar" id="mobile-navigation" aria-label="Primary navigation">
+            <a class="sidebar-brand" href="../index.html" aria-label="SmartBudget Dashboard">
+                <div class="brand-icon" aria-hidden="true">S</div>
+                <h2>SmartBudget</h2>
+            </a>
+
+            <nav class="sidebar-nav">
+                <a href="../index.html" class="nav-link">Dashboard</a>
+                <a href="budget.html" class="nav-link">Budget Planner</a>
+                <a href="expenses.html" class="nav-link">Expenses</a>
+                <a href="simulator.html" class="nav-link active">Spending Simulator</a>
+                <a href="savings.html" class="nav-link">Savings Goals</a>
+                <a href="analysis.html" class="nav-link">Spending Analysis</a>
+                <a href="settings.html" class="nav-link">Settings</a>
+            </nav>
+        </aside>
+
+        <div class="main-wrapper">
+
+            <header class="header">
+                <div class="header-title">
+                    <h1>Spending Simulator</h1>
+                    <p>Explore different spending scenarios and their financial impact.</p>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <section class="simulator-summary">
+                    <div class="simulator-card">
+                        <p>Monthly Budget</p>
+                        <h3 id="simulatorBudget">Rs. 0</h3>
+                    </div>
+
+                    <div class="simulator-card">
+                        <p>Current Expenses</p>
+                        <h3 id="simulatorExpenses">Rs. 0</h3>
+                    </div>
+
+                    <div class="simulator-card">
+                        <p>Available Balance</p>
+                        <h3 id="simulatorBalance">Rs. 0</h3>
+                    </div>
+                </section>
+
+                <section class="simulator-form-section">
+                    <h3>Simulate a New Purchase</h3>
+                    <p class="section-description">
+                        Enter a hypothetical purchase to see its impact on your budget.
+                    </p>
+
+                    <form class="simulator-form" id="simulatorForm">
+
+                        <div class="form-group">
+                            <label for="purchaseName">Purchase Name</label>
+                            <input type="text" id="purchaseName" placeholder="e.g. New Laptop" required>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="purchaseCategory">Category</label>
+                            <select id="purchaseCategory" required>
+                                <option value="">Select Category</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="purchaseAmount">
+                                Purchase Amount (<span id="purchaseCurrencyLabel">Rs.</span>)
+                            </label>
+                            <input type="number" id="purchaseAmount" placeholder="Enter amount" min="1" step="0.01"
+                                required>
+                        </div>
+
+                        <button type="submit" class="primary-btn">
+                            Simulate Purchase
+                        </button>
+
+                    </form>
+                </section>
+
+                <section class="simulation-results">
+                    <h3>Simulation Results</h3>
+
+                    <div class="simulation-comparison">
+
+                        <div class="comparison-card">
+                            <p>Balance Before Purchase</p>
+                            <h3 id="balanceBefore">Rs. 0</h3>
+                        </div>
+
+                        <div class="comparison-card">
+                            <p>Simulated Purchase</p>
+                            <h3 id="simulatedAmount">Rs. 0</h3>
+                        </div>
+
+                        <div class="comparison-card">
+                            <p>Balance After Purchase</p>
+                            <h3 id="balanceAfter">Rs. 0</h3>
+                        </div>
+
+                    </div>
+
+                    <p class="simulation-note" id="simulationMessage">
+                        This is a hypothetical result. Your actual expenses will not change
+                        unless you explicitly apply the simulation.
+                    </p>
+
+                    <div class="simulation-actions">
+
+                        <button type="button" class="primary-btn" id="applySimulation">
+                            Apply Simulation
+                        </button>
+
+                        <button type="button" class="secondary-btn" id="resetSimulation">
+                            Reset Simulation
+                        </button>
+
+                    </div>
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="../js/mobile-nav.js"></script>
+    <script type="module" src="../js/pages/simulator.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,521 @@
+/* Tablet screens */
+
+.mobile-header {
+    display: none;
+}
+
+@media (max-width: 1024px) {
+
+    .summary-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .budget-summary,
+    .expense-summary,
+    .simulator-summary,
+    .savings-summary,
+    .analysis-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-insights-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* Mobile screens */
+
+@media (min-width: 769px) {
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .nav-link-icon {
+        width: 20px;
+        height: 20px;
+        flex: 0 0 20px;
+        display: block;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .nav-link-label {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .header {
+        justify-content: flex-start;
+        gap: var(--spacing-md);
+    }
+
+    .header-title {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .header .header-profile {
+        margin-left: auto;
+    }
+
+    .desktop-menu-toggle {
+        display: grid;
+    }
+
+    .app-container.sidebar-state-ready {
+        transition: grid-template-columns 220ms ease;
+    }
+
+    .app-container.sidebar-collapsed {
+        grid-template-columns: 84px minmax(0, 1fr);
+    }
+
+    .app-container.sidebar-collapsed .sidebar {
+        padding: var(--spacing-lg) 18px;
+    }
+
+    .app-container.sidebar-collapsed .sidebar-brand {
+        justify-content: center;
+        gap: 0;
+    }
+
+    .app-container.sidebar-collapsed .sidebar-brand h2,
+    .app-container.sidebar-collapsed .nav-link-label {
+        display: none;
+    }
+
+    .app-container.sidebar-collapsed .sidebar-nav {
+        align-items: center;
+    }
+
+    .app-container.sidebar-collapsed .nav-link {
+        width: 44px;
+        height: 44px;
+        justify-content: center;
+        gap: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .app-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto minmax(0, 1fr);
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+    }
+
+    .app-container.sidebar-collapsed {
+        grid-template-columns: 1fr;
+    }
+
+    .mobile-header {
+        position: sticky;
+        top: 0;
+        z-index: 1100;
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-md);
+        padding: 8px var(--spacing-md);
+        background-color: var(--primary-color);
+        color: var(--surface-color);
+    }
+
+    .mobile-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        font-size: var(--font-size-lg);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .mobile-brand .brand-icon {
+        width: 36px;
+        height: 36px;
+        flex: 0 0 36px;
+        color: var(--primary-color);
+        font-size: 19px;
+    }
+
+    .mobile-brand > span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .mobile-menu-toggle {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: var(--radius-md);
+        background: transparent;
+        color: var(--surface-color);
+        cursor: pointer;
+    }
+
+    .mobile-menu-toggle:hover,
+    .mobile-menu-toggle[aria-expanded="true"] {
+        background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .mobile-menu-toggle:focus-visible {
+        outline-color: var(--surface-color);
+    }
+
+    .sidebar {
+        position: fixed;
+        z-index: 1000;
+        top: 60px;
+        left: 0;
+        width: min(86vw, 320px);
+        height: calc(100vh - 60px);
+        height: calc(100dvh - 60px);
+        padding: var(--spacing-md);
+        border-right: none;
+        border-bottom: 1px solid var(--primary-active);
+        box-shadow: var(--shadow-modal);
+        transform: translateX(-105%);
+        visibility: hidden;
+        transition: transform var(--transition-fast), visibility var(--transition-fast);
+    }
+
+    .sidebar.is-open {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .sidebar-brand {
+        display: none;
+    }
+
+    .sidebar > .header-profile {
+        margin-bottom: var(--spacing-md);
+        background-color: var(--surface-color);
+        border-color: var(--border-color);
+    }
+
+    .sidebar-nav {
+        flex-direction: column;
+        flex-wrap: nowrap;
+    }
+
+    .header {
+        min-height: var(--header-height);
+        height: auto;
+        padding: var(--spacing-md);
+        gap: var(--spacing-sm);
+        flex-wrap: wrap;
+    }
+
+    .main-wrapper {
+        height: auto;
+        min-height: 0;
+    }
+
+    .main-content {
+        padding: var(--spacing-md);
+        overflow: visible;
+    }
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .budget-summary,
+    .expense-summary,
+    .simulator-summary,
+    .savings-summary,
+    .analysis-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-item {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: var(--spacing-sm);
+    }
+
+    .category-actions {
+        flex-wrap: wrap;
+    }
+
+    .dashboard-insights-grid {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }
+
+}
+
+/* Small mobile screens */
+
+@media (max-width: 480px) {
+
+    .header {
+        align-items: flex-start;
+    }
+
+    .header-profile {
+        max-width: 100%;
+        gap: 9px;
+        padding: 6px 4px;
+    }
+
+    .header-title {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    .header-title h1 {
+        font-size: var(--font-size-2xl);
+    }
+
+    .header-profile .profile-info {
+        min-width: 0;
+        max-width: min(55vw, 220px);
+    }
+
+    .profile-info h4,
+    .profile-info span {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .profile-avatar {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+        font-size: 14px;
+    }
+
+    .profile-info h4 {
+        font-size: 12px;
+    }
+
+    .profile-info span {
+        font-size: 11px;
+    }
+
+    .summary-card h2 {
+        font-size: 19px;
+    }
+
+    .dashboard-panel {
+        padding: var(--card-padding-mobile);
+    }
+
+    .dashboard-chart-layout {
+        grid-template-columns: minmax(110px, 0.8fr) minmax(0, 1.2fr);
+        gap: 14px;
+    }
+
+    .dashboard-insights-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-transaction {
+        gap: 10px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .budget-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .budget-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-group {
+        width: 100%;
+    }
+
+    .primary-btn {
+        width: 100%;
+    }
+
+    .budget-form-section,
+    .budget-categories {
+        padding: var(--card-padding-mobile);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .expense-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .expense-form {
+        grid-template-columns: 1fr;
+    }
+
+    .expense-form .primary-btn {
+        width: 100%;
+    }
+
+    .expense-form-section,
+    .expense-list-section {
+        padding: var(--card-padding-mobile);
+    }
+
+    .expense-filters {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .expense-filters input,
+    .expense-filters select {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .simulator-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .simulator-form {
+        grid-template-columns: 1fr;
+    }
+
+    .simulator-form .primary-btn {
+        width: 100%;
+    }
+
+    .simulation-comparison {
+        grid-template-columns: 1fr;
+    }
+
+    .simulator-form-section,
+    .simulation-results {
+        padding: var(--card-padding-mobile);
+    }
+
+    .simulation-actions button {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .savings-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .savings-form {
+        grid-template-columns: 1fr;
+    }
+
+    .savings-form .primary-btn {
+        width: 100%;
+    }
+
+    .savings-form-section,
+    .active-goals-section {
+        padding: var(--card-padding-mobile);
+    }
+
+    .goal-amount {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .analysis-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .analysis-content {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .donut-chart {
+        width: 200px;
+        height: 200px;
+    }
+
+    .donut-center {
+        width: 125px;
+        height: 125px;
+    }
+
+    .insight-list {
+        grid-template-columns: 1fr;
+    }
+
+    .category-breakdown-section,
+    .spending-insights-section {
+        padding: var(--card-padding-mobile);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .settings-section {
+        padding: var(--card-padding-mobile);
+    }
+
+    .settings-form {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-form .primary-btn {
+        width: 100%;
+    }
+
+    .settings-action-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .settings-action-item button {
+        width: 100%;
+    }
+
+    .app-information div {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .app-information strong {
+        text-align: left;
+    }
+
+}
